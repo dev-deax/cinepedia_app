@@ -11,14 +11,35 @@ class MoviedbDatasource extends MoviesDatasource {
     'language': 'es-MX',
   }));
 
-  @override
-  Future<List<MovieEntity>> getNowPlaying({int page = 1}) async {
-    final response = await dio.get('/movie/now_playing', queryParameters: {'page': page});
-
-    final moviedbResponse = MoviedbResponseModel.fromJson(response.data);
+  List<MovieEntity> _jsonToMovies(Map<String, dynamic> json) {
+    final moviedbResponse = MoviedbResponseModel.fromJson(json);
 
     final List<MovieEntity> movies = moviedbResponse.results.where((moviedb) => moviedb.posterPath != 'no-image').map((moviedb) => MovieMapper.moviedbToEntity(moviedb)).toList();
 
     return movies;
+  }
+
+  @override
+  Future<List<MovieEntity>> getNowPlaying({int page = 1}) async {
+    final response = await dio.get('/movie/now_playing', queryParameters: {'page': page});
+    return _jsonToMovies(response.data);
+  }
+
+  @override
+  Future<List<MovieEntity>> getPopular({int page = 1}) async {
+    final response = await dio.get('/movie/popular', queryParameters: {'page': page});
+    return _jsonToMovies(response.data);
+  }
+
+  @override
+  Future<List<MovieEntity>> getTopRated({int page = 1}) async {
+    final response = await dio.get('/movie/top_rated', queryParameters: {'page': page});
+    return _jsonToMovies(response.data);
+  }
+
+  @override
+  Future<List<MovieEntity>> getUpcoming({int page = 1}) async {
+    final response = await dio.get('/movie/upcoming', queryParameters: {'page': page});
+    return _jsonToMovies(response.data);
   }
 }

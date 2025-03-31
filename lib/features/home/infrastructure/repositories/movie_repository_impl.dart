@@ -11,4 +11,19 @@ class MovieRepositoryImpl implements MoviesRepository {
   Future<List<MovieEntity>> getNowPlaying({int page = 1}) {
     return moviesDatasource.getNowPlaying(page: page);
   }
+
+  @override
+  Future<List<MovieEntity>> getPopular({int page = 1}) {
+    return moviesDatasource.getPopular(page: page);
+  }
+
+  @override
+  Future<List<MovieEntity>> getTopRated({int page = 1}) {
+    return moviesDatasource.getTopRated(page: page);
+  }
+
+  @override
+  Future<List<MovieEntity>> getUpcoming({int page = 1}) {
+    return moviesDatasource.getUpcoming(page: page);
+  }
 }
