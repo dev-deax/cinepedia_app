@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cinepedia_app/config/helper/human_formats.dart';
 import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class MoviesHorizontalListview extends StatefulWidget {
   const MoviesHorizontalListview({
@@ -89,7 +90,10 @@ class _Slide extends StatelessWidget {
                 if (loadingProgress != null) {
                   return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.primary));
                 }
-                return FadeIn(child: child);
+                return GestureDetector(
+                  onTap: () => context.push('/movie/${movie.id}'),
+                  child: FadeIn(child: child),
+                );
               },
             ),
           ),

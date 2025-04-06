@@ -2,7 +2,7 @@ class MovieEntity {
   final int id;
   final bool adult;
   final String backdropPath;
-  final List<int> genreIds;
+  final List<String> genreIds;
   final String originalLanguage;
   final String originalTitle;
   final String overview;

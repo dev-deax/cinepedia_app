@@ -26,4 +26,9 @@ class MovieRepositoryImpl implements MoviesRepository {
   Future<List<MovieEntity>> getUpcoming({int page = 1}) {
     return moviesDatasource.getUpcoming(page: page);
   }
+
+  @override
+  Future<MovieEntity> getMovieById(String id) {
+    return moviesDatasource.getMovieById(id);
+  }
 }

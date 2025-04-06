@@ -1,3 +1,9 @@
 export 'datasources/datasources.dart';
+export 'datasources/moviedb_datasource.dart';
+export 'mappers/movie_mapper.dart';
+export 'models/moviedb/movie_details_model.dart';
+export 'models/moviedb/movie_moviedb_model.dart';
+export 'models/moviedb/moviedb_response_model.dart';
+export 'repositories/movie_repository_impl.dart';
 export 'repositories/repositories.dart';
 export 'services/services.dart';
