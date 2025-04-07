@@ -51,4 +51,11 @@ class MoviedbDatasource extends MoviesDatasource {
 
     return MovieMapper.moviedbDetailsToEntity(movieDB);
   }
+
+  @override
+  Future<List<MovieEntity>> searchMovies(String query) async {
+    if (query.isEmpty) return [];
+    final response = await dio.get('/search/movie', queryParameters: {'query': query});
+    return _jsonToMovies(response.data);
+  }
 }

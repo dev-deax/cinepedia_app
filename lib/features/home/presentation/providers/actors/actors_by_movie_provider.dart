@@ -1,5 +1,5 @@
 import 'package:cinepedia_app/features/home/domain/entities/actor_entity.dart';
-import 'package:cinepedia_app/features/home/presentation/providers/movies/actor_repository_provider.dart';
+import 'package:cinepedia_app/features/home/presentation/providers/actors/actor_repository_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final actorsByMovieProvider = StateNotifierProvider<ActorsByMovieNotifier, Map<String, List<ActorEntity>>>((ref) {

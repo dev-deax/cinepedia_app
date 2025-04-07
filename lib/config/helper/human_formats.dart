@@ -1,11 +1,11 @@
 import 'package:intl/intl.dart';
 
 class HumanFormats {
-  static String number(double number) {
+  static String number(double number, [int decimalDigits = 0]) {
     final formatterNumber = NumberFormat.compactCurrency(
       locale: 'en',
       symbol: '',
-      decimalDigits: 0,
+      decimalDigits: decimalDigits,
     ).format(number);
     return formatterNumber;
   }
