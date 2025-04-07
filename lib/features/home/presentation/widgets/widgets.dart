@@ -1,4 +1,4 @@
-export 'movies/initial_loading_provider.dart';
+export '../providers/movies/initial_loading_provider.dart';
 export 'movies/movies_horizontal_listview.dart';
 export 'movies/movies_slideshow.dart';
 export 'shared/appbar.dart';
