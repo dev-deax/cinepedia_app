@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomNavigationBar extends StatelessWidget {
-  const CustomNavigationBar({super.key});
+  const CustomNavigationBar({super.key, required this.currentIndex});
+
+  final int currentIndex;
+
+  void onItemTapped(BuildContext context, int index) {
+    context.go('/home/$index');
+  }
 
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
-      // showSelectedLabels: false,
-      // showUnselectedLabels: false,
-      // currentIndex: 0,
+      currentIndex: currentIndex,
+      onTap: (value) => onItemTapped(context, value),
       elevation: 0,
       items: const [
         BottomNavigationBarItem(
