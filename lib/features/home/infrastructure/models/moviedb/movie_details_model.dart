@@ -162,13 +162,13 @@ class ProductionCompaniesModel {
   final int id;
   final String? logoPath;
   final String name;
-  final String originCountry;
+  final String? originCountry;
 
   ProductionCompaniesModel({
     required this.id,
     this.logoPath,
     required this.name,
-    required this.originCountry,
+    this.originCountry,
   });
 
   factory ProductionCompaniesModel.fromJson(Map<String, dynamic> json) => ProductionCompaniesModel(

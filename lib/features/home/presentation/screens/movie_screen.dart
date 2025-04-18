@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:cinepedia_app/config/helper/human_formats.dart';
 import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
 import 'package:cinepedia_app/features/home/presentation/providers/providers.dart';
 import 'package:cinepedia_app/features/home/presentation/widgets/widgets.dart';
@@ -121,7 +122,6 @@ class _TitleAndOverview extends StatelessWidget {
 
           const SizedBox(width: 10),
 
-          // Descripción
           SizedBox(
             width: (size.width - 40) * 0.7,
             child: Column(
@@ -129,7 +129,15 @@ class _TitleAndOverview extends StatelessWidget {
               children: [
                 Text(movie.title, style: textStyles.titleLarge),
                 Text(movie.overview),
+                const SizedBox(height: 10),
                 MovieRating(voteAverage: movie.voteAverage),
+                Row(
+                  children: [
+                    const Text('Estreno:', style: TextStyle(fontWeight: FontWeight.bold)),
+                    const SizedBox(width: 5),
+                    Text(HumanFormats.shortDate(movie.releaseDate)),
+                  ],
+                )
               ],
             ),
           )
@@ -167,13 +175,14 @@ class _CustomAppBar extends ConsumerWidget {
         ),
       ],
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        titlePadding: const EdgeInsets.only(bottom: 0),
         centerTitle: true,
-        // title: Text(
-        //   movie.title,
-        //   style: const TextStyle(fontSize: 16, color: Colors.white),
-        //   textAlign: TextAlign.center,
-        // ),
+        title: _CustomGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0.7, 1.0],
+          colors: [Colors.transparent, scaffoldBackgroundColor],
+        ),
         background: Stack(
           children: [
             SizedBox.expand(
@@ -199,12 +208,6 @@ class _CustomAppBar extends ConsumerWidget {
                 Colors.black87,
                 Colors.transparent,
               ],
-            ),
-            _CustomGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: [0.7, 1.0],
-              colors: [Colors.transparent, scaffoldBackgroundColor],
             ),
           ],
         ),

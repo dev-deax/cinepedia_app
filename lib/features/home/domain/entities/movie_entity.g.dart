@@ -65,7 +65,7 @@ const MovieEntitySchema = CollectionSchema(
     r'releaseDate': PropertySchema(
       id: 9,
       name: r'releaseDate',
-      type: IsarType.string,
+      type: IsarType.dateTime,
     ),
     r'title': PropertySchema(
       id: 10,
@@ -120,7 +120,6 @@ int _movieEntityEstimateSize(
   bytesCount += 3 + object.originalTitle.length * 3;
   bytesCount += 3 + object.overview.length * 3;
   bytesCount += 3 + object.posterPath.length * 3;
-  bytesCount += 3 + object.releaseDate.length * 3;
   bytesCount += 3 + object.title.length * 3;
   return bytesCount;
 }
@@ -140,7 +139,7 @@ void _movieEntitySerialize(
   writer.writeString(offsets[6], object.overview);
   writer.writeDouble(offsets[7], object.popularity);
   writer.writeString(offsets[8], object.posterPath);
-  writer.writeString(offsets[9], object.releaseDate);
+  writer.writeDateTime(offsets[9], object.releaseDate);
   writer.writeString(offsets[10], object.title);
   writer.writeBool(offsets[11], object.video);
   writer.writeDouble(offsets[12], object.voteAverage);
@@ -163,7 +162,7 @@ MovieEntity _movieEntityDeserialize(
     overview: reader.readString(offsets[6]),
     popularity: reader.readDouble(offsets[7]),
     posterPath: reader.readString(offsets[8]),
-    releaseDate: reader.readString(offsets[9]),
+    releaseDate: reader.readDateTime(offsets[9]),
     title: reader.readString(offsets[10]),
     video: reader.readBool(offsets[11]),
     voteAverage: reader.readDouble(offsets[12]),
@@ -199,7 +198,7 @@ P _movieEntityDeserializeProp<P>(
     case 8:
       return (reader.readString(offset)) as P;
     case 9:
-      return (reader.readString(offset)) as P;
+      return (reader.readDateTime(offset)) as P;
     case 10:
       return (reader.readString(offset)) as P;
     case 11:
@@ -1414,58 +1413,49 @@ extension MovieEntityQueryFilter
   }
 
   QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+      releaseDateEqualTo(DateTime value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.equalTo(
         property: r'releaseDate',
         value: value,
-        caseSensitive: caseSensitive,
       ));
     });
   }
 
   QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
       releaseDateGreaterThan(
-    String value, {
+    DateTime value, {
     bool include = false,
-    bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.greaterThan(
         include: include,
         property: r'releaseDate',
         value: value,
-        caseSensitive: caseSensitive,
       ));
     });
   }
 
   QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
       releaseDateLessThan(
-    String value, {
+    DateTime value, {
     bool include = false,
-    bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.lessThan(
         include: include,
         property: r'releaseDate',
         value: value,
-        caseSensitive: caseSensitive,
       ));
     });
   }
 
   QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
       releaseDateBetween(
-    String lower,
-    String upper, {
+    DateTime lower,
+    DateTime upper, {
     bool includeLower = true,
     bool includeUpper = true,
-    bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(FilterCondition.between(
@@ -1474,77 +1464,6 @@ extension MovieEntityQueryFilter
         includeLower: includeLower,
         upper: upper,
         includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'releaseDate',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'releaseDate',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateContains(String value, {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'releaseDate',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateMatches(String pattern, {bool caseSensitive = true}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'releaseDate',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateIsEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'releaseDate',
-        value: '',
-      ));
-    });
-  }
-
-  QueryBuilder<MovieEntity, MovieEntity, QAfterFilterCondition>
-      releaseDateIsNotEmpty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'releaseDate',
-        value: '',
       ));
     });
   }
@@ -2221,10 +2140,9 @@ extension MovieEntityQueryWhereDistinct
     });
   }
 
-  QueryBuilder<MovieEntity, MovieEntity, QDistinct> distinctByReleaseDate(
-      {bool caseSensitive = true}) {
+  QueryBuilder<MovieEntity, MovieEntity, QDistinct> distinctByReleaseDate() {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'releaseDate', caseSensitive: caseSensitive);
+      return query.addDistinctBy(r'releaseDate');
     });
   }
 
@@ -2317,7 +2235,7 @@ extension MovieEntityQueryProperty
     });
   }
 
-  QueryBuilder<MovieEntity, String, QQueryOperations> releaseDateProperty() {
+  QueryBuilder<MovieEntity, DateTime, QQueryOperations> releaseDateProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'releaseDate');
     });

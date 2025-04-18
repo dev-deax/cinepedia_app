@@ -2,11 +2,15 @@ import 'package:intl/intl.dart';
 
 class HumanFormats {
   static String number(double number, [int decimalDigits = 0]) {
-    final formatterNumber = NumberFormat.compactCurrency(
+    return NumberFormat.compactCurrency(
       locale: 'en',
       symbol: '',
       decimalDigits: decimalDigits,
     ).format(number);
-    return formatterNumber;
+  }
+
+  static String shortDate(DateTime date) {
+    final format = DateFormat.yMMMEd('es');
+    return format.format(date);
   }
 }
