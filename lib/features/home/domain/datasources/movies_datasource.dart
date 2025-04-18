@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
+import 'package:cinepedia_app/features/home/domain/domain.dart';
 
 abstract class MoviesDatasource {
   Future<List<MovieEntity>> getNowPlaying({int page = 1});
@@ -10,4 +10,5 @@ abstract class MoviesDatasource {
   Future<MovieEntity> getMovieById(String id);
   Future<List<MovieEntity>> searchMovies(String query);
   Future<List<MovieEntity>> getSimilarMovies(int movieId);
+  Future<List<VideoEntity>> getYoutubeVideosById(int movieId);
 }

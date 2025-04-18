@@ -1,4 +1,4 @@
-import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
+import 'package:cinepedia_app/features/home/domain/domain.dart';
 
 abstract class MoviesRepository {
   Future<List<MovieEntity>> getNowPlaying({int page = 1});
@@ -8,4 +8,5 @@ abstract class MoviesRepository {
   Future<MovieEntity> getMovieById(String id);
   Future<List<MovieEntity>> searchMovies(String query);
   Future<List<MovieEntity>> getSimilarMovies(int movieId);
+  Future<List<VideoEntity>> getYoutubeVideosById(int movieId);
 }

@@ -1,3 +1,4 @@
+import 'package:cinepedia_app/config/helper/human_formats.dart';
 import 'package:flutter/material.dart';
 
 class MovieRating extends StatelessWidget {
@@ -15,8 +16,8 @@ class MovieRating extends StatelessWidget {
         children: [
           Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
           const SizedBox(width: 3),
-          Text('$voteAverage', style: textStyles.bodyMedium?.copyWith(color: Colors.yellow.shade800)),
-          ],
+          Text(HumanFormats.number(voteAverage, 1), style: textStyles.bodyMedium?.copyWith(color: Colors.yellow.shade800)),
+        ],
       ),
     );
   }

@@ -1,6 +1,4 @@
-import 'package:cinepedia_app/features/home/domain/datasources/movies_datasource.dart';
-import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
-import 'package:cinepedia_app/features/home/domain/repositories/movies_repository.dart';
+import 'package:cinepedia_app/features/home/domain/domain.dart';
 
 class MovieRepositoryImpl implements MoviesRepository {
   final MoviesDatasource moviesDatasource;
@@ -40,5 +38,10 @@ class MovieRepositoryImpl implements MoviesRepository {
   @override
   Future<List<MovieEntity>> getSimilarMovies(int movieId) {
     return moviesDatasource.getSimilarMovies(movieId);
+  }
+
+  @override
+  Future<List<VideoEntity>> getYoutubeVideosById(int movieId) {
+    return moviesDatasource.getYoutubeVideosById(movieId);
   }
 }

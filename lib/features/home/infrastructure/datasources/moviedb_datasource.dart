@@ -1,6 +1,5 @@
 import 'package:cinepedia_app/config/constants/environment.dart';
-import 'package:cinepedia_app/features/home/domain/datasources/movies_datasource.dart';
-import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
+import 'package:cinepedia_app/features/home/domain/domain.dart';
 import 'package:cinepedia_app/features/home/infrastructure/infrastructure.dart';
 import 'package:dio/dio.dart';
 
@@ -63,5 +62,20 @@ class MoviedbDatasource extends MoviesDatasource {
   Future<List<MovieEntity>> getSimilarMovies(int movieId) async {
     final response = await dio.get('/movie/$movieId/similar');
     return _jsonToMovies(response.data);
+  }
+
+  @override
+  Future<List<VideoEntity>> getYoutubeVideosById(int movieId) async {
+    final response = await dio.get('/movie/$movieId/videos');
+    final moviedbVideosResponse = MoviedbVideosResponseModel.fromJson(response.data);
+    final videos = <VideoEntity>[];
+
+    for (final video in moviedbVideosResponse.results) {
+      if (video.site == 'YouTube') {
+        videos.add(VideoMapper.moviedbVideoToEntity(video));
+      }
+    }
+
+    return videos;
   }
 }

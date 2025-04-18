@@ -1,5 +1,4 @@
-import 'package:cinepedia_app/features/home/presentation/providers/movies/movies_repository_provider.dart';
-import 'package:cinepedia_app/features/home/presentation/widgets/widgets.dart';
+import 'package:cinepedia_app/features/home/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

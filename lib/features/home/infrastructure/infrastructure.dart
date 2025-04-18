@@ -1,9 +1,17 @@
+export 'datasources/actor_moviedb_datasource.dart';
 export 'datasources/datasources.dart';
+export 'datasources/isar_datasource.dart';
 export 'datasources/moviedb_datasource.dart';
+export 'mappers/actor_mapper.dart';
 export 'mappers/movie_mapper.dart';
+export 'mappers/video_mapper.dart';
+export 'models/moviedb/credits_response_model.dart';
 export 'models/moviedb/movie_details_model.dart';
 export 'models/moviedb/movie_moviedb_model.dart';
 export 'models/moviedb/moviedb_response_model.dart';
+export 'models/moviedb/moviedb_videos_model.dart';
+export 'repositories/actor_repository_impl.dart';
+export 'repositories/local_storage_repository_impl.dart';
 export 'repositories/movie_repository_impl.dart';
 export 'repositories/repositories.dart';
 export 'services/services.dart';
