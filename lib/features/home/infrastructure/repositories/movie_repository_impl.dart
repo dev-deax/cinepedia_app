@@ -36,4 +36,9 @@ class MovieRepositoryImpl implements MoviesRepository {
   Future<List<MovieEntity>> searchMovies(String query) {
     return moviesDatasource.searchMovies(query);
   }
+
+  @override
+  Future<List<MovieEntity>> getSimilarMovies(int movieId) {
+    return moviesDatasource.getSimilarMovies(movieId);
+  }
 }

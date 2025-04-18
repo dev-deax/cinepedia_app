@@ -9,4 +9,5 @@ abstract class MoviesDatasource {
   Future<List<MovieEntity>> getTopRated({int page = 1});
   Future<MovieEntity> getMovieById(String id);
   Future<List<MovieEntity>> searchMovies(String query);
+  Future<List<MovieEntity>> getSimilarMovies(int movieId);
 }

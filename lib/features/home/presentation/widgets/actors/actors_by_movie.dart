@@ -12,7 +12,13 @@ class ActorsByMovie extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final actors = ref.watch(actorsByMovieProvider.select((state) => state[movieId.toString()]));
 
-    return actors == null ? const Center(child: CircularProgressIndicator()) : _Cast(actors: actors);
+    return actors == null
+        ? Container(
+            height: 100,
+            margin: const EdgeInsets.only(bottom: 50),
+            child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          )
+        : _Cast(actors: actors);
   }
 }
 

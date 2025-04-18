@@ -58,6 +58,7 @@ class _MovieDetails extends StatelessWidget {
       _TitleAndOverview(movie: movie, size: size, textStyles: textStyles),
       _Genres(movie: movie),
       ActorsByMovie(movieId: movie.id),
+       SimilarMovies(movieId: movie.id ),
     ]);
   }
 }
