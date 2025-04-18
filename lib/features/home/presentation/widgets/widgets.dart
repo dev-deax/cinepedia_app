@@ -1,4 +1,4 @@
-export 'movies/initial_loading_provider.dart';
+export 'actors/actors_by_movie.dart';
 export 'movies/movie_poster_link.dart';
 export 'movies/movie_rating.dart';
 export 'movies/movies_horizontal_listview.dart';

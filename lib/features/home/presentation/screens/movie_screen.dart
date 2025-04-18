@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:cinepedia_app/features/home/domain/entities/actor_entity.dart';
 import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
 import 'package:cinepedia_app/features/home/presentation/providers/providers.dart';
+import 'package:cinepedia_app/features/home/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,122 +54,10 @@ class _MovieDetails extends StatelessWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const SizedBox(height: 20),
-
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Image.network(
-                movie.posterPath,
-                width: size.width * 0.3,
-              ),
-            ),
-            const SizedBox(width: 10),
-            SizedBox(
-              width: (size.width - 40) * 0.6,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    movie.title,
-                    style: textStyles.titleLarge,
-                  ),
-                  Text(
-                    movie.overview,
-                    style: textStyles.bodyMedium,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-      Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
-          child: Wrap(
-            children: [
-              ...movie.genreIds.map((genre) => Container(
-                    margin: const EdgeInsets.only(right: 10),
-                    child: Chip(
-                      label: Text(genre),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-                    ),
-                  ))
-            ],
-          )),
-      _ActorsByMovie(movieId: movie.id),
-      // _Cinemas(cinemas: movie.cinemas),
+      _TitleAndOverview(movie: movie, size: size, textStyles: textStyles),
+      _Genres(movie: movie),
+      ActorsByMovie(movieId: movie.id),
     ]);
-  }
-}
-
-class _ActorsByMovie extends ConsumerWidget {
-  const _ActorsByMovie({required this.movieId});
-
-  final int movieId;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final actors = ref.watch(actorsByMovieProvider.select((state) => state[movieId.toString()]));
-
-    return actors == null ? const Center(child: CircularProgressIndicator()) : _Cast(actors: actors);
-  }
-}
-
-class _Cast extends StatelessWidget {
-  const _Cast({required this.actors});
-
-  final List<ActorEntity> actors;
-
-  @override
-  Widget build(BuildContext context) {
-    final textStyles = Theme.of(context).textTheme;
-    return SizedBox(
-      height: 300,
-      child: ListView.builder(
-        scrollDirection: Axis.horizontal,
-        itemCount: actors.length,
-        itemBuilder: (_, index) => Container(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.network(
-                  actors[index].profilePath,
-                  height: 150,
-                  width: 100,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress != null) return const DecoratedBox(decoration: BoxDecoration(color: Colors.black12));
-                    return FadeIn(child: child);
-                  },
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                actors[index].name,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                style: textStyles.bodyMedium,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 5),
-              Text(
-                actors[index].character ?? '',
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                style: textStyles.bodySmall!.copyWith(fontWeight: FontWeight.bold),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 
@@ -177,6 +65,79 @@ final isFavoriteProvider = FutureProvider.family.autoDispose<bool, int>((ref, in
   final localStorageRepositoryImpl = ref.watch(localStorageRepositoryProvider);
   return localStorageRepositoryImpl.isFavorite(movieId);
 });
+
+class _Genres extends StatelessWidget {
+  const _Genres({
+    required this.movie,
+  });
+
+  final MovieEntity movie;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(8),
+      child: Wrap(
+        children: [
+          ...movie.genreIds.map((gender) => Container(
+                margin: const EdgeInsets.only(right: 10),
+                child: Chip(
+                  label: Text(gender),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                ),
+              ))
+        ],
+      ),
+    );
+  }
+}
+
+class _TitleAndOverview extends StatelessWidget {
+  const _TitleAndOverview({
+    required this.movie,
+    required this.size,
+    required this.textStyles,
+  });
+
+  final MovieEntity movie;
+  final Size size;
+  final TextTheme textStyles;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Imagen
+          ClipRRect(
+            borderRadius: BorderRadius.circular(20),
+            child: Image.network(
+              movie.posterPath,
+              width: size.width * 0.3,
+            ),
+          ),
+
+          const SizedBox(width: 10),
+
+          // Descripción
+          SizedBox(
+            width: (size.width - 40) * 0.7,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(movie.title, style: textStyles.titleLarge),
+                Text(movie.overview),
+                MovieRating(voteAverage: movie.voteAverage),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
 
 class _CustomAppBar extends ConsumerWidget {
   const _CustomAppBar({required this.movie});

@@ -82,24 +82,20 @@ class _Slide extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Image.network(
-              movie.posterPath,
-              width: 150,
-              fit: BoxFit.cover,
-              loadingBuilder: (context, child, loadingProgress) {
-                if (loadingProgress != null) {
-                  return Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.primary));
-                }
-                return GestureDetector(
-                  onTap: () => context.push('/home/0/movie/${movie.id}'),
-                  child: FadeIn(child: child),
-                );
-              },
+            child: GestureDetector(
+              onTap: () => context.push('/home/0/movie/${movie.id}'),
+              child: FadeInImage(
+                height: 220,
+                width: 150,
+                fit: BoxFit.cover,
+                placeholder: const AssetImage('assets/loaders/bottle-loader.gif'),
+                image: NetworkImage(movie.posterPath),
+              ),
             ),
           ),
           const SizedBox(height: 5),
           Text(movie.title, maxLines: 2, style: textStyles.bodySmall),
-          MovieRating(voteAverage: movie.voteAverage, popularity: movie.popularity),
+          MovieRating(voteAverage: movie.voteAverage ),
         ],
       ),
     );

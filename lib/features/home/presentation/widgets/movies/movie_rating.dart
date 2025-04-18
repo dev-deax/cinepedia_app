@@ -1,11 +1,9 @@
-import 'package:cinepedia_app/config/helper/human_formats.dart';
 import 'package:flutter/material.dart';
 
 class MovieRating extends StatelessWidget {
   final double voteAverage;
-  final double popularity;
 
-  const MovieRating({super.key, required this.voteAverage, required this.popularity});
+  const MovieRating({super.key, required this.voteAverage});
 
   @override
   Widget build(BuildContext context) {
@@ -18,9 +16,7 @@ class MovieRating extends StatelessWidget {
           Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
           const SizedBox(width: 3),
           Text('$voteAverage', style: textStyles.bodyMedium?.copyWith(color: Colors.yellow.shade800)),
-          const Spacer(),
-          Text(HumanFormats.number(popularity), style: textStyles.bodySmall),
-        ],
+          ],
       ),
     );
   }
