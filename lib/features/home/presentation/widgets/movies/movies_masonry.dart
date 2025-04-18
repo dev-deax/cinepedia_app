@@ -47,7 +47,7 @@ class _MoviesMasonryState extends State<MoviesMasonry> {
           if (index == 1) {
             return Column(
               children: [
-                const SizedBox(height: 40),
+                const SizedBox(height: 20),
                 MoviePosterLink(movie: widget.movies[index]),
               ],
             );
