@@ -1,4 +1,10 @@
+import 'package:isar/isar.dart';
+
+part 'movie_entity.g.dart';
+
+@collection
 class MovieEntity {
+  Id? isarId;
   final int id;
   final bool adult;
   final String backdropPath;
