@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
-import 'package:cinepedia_app/config/helper/human_formats.dart';
 import 'package:cinepedia_app/features/home/domain/entities/movie_entity.dart';
+import 'package:cinepedia_app/features/home/presentation/widgets/widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -99,18 +99,7 @@ class _Slide extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(movie.title, maxLines: 2, style: textStyles.bodySmall),
-          SizedBox(
-            width: 150,
-            child: Row(
-              children: [
-                Icon(Icons.star, size: 15, color: Colors.yellow.shade800),
-                const SizedBox(width: 3),
-                Text('${movie.voteAverage}', style: textStyles.bodySmall!.copyWith(color: Colors.yellow.shade800)),
-                const Spacer(),
-                Text(HumanFormats.number(movie.popularity), style: textStyles.bodySmall),
-              ],
-            ),
-          )
+          MovieRating(voteAverage: movie.voteAverage, popularity: movie.popularity),
         ],
       ),
     );
@@ -130,7 +119,7 @@ class _Title extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.only(top: 10),
-      margin: const EdgeInsets.symmetric(horizontal: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       child: Row(
         children: [
           if (title != null) Text(title ?? '', style: Theme.of(context).textTheme.titleLarge),

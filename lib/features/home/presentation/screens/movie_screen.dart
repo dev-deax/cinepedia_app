@@ -88,7 +88,7 @@ class _MovieDetails extends StatelessWidget {
         ),
       ),
       Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 15),
           child: Wrap(
             children: [
               ...movie.genreIds.map((genre) => Container(
@@ -102,8 +102,6 @@ class _MovieDetails extends StatelessWidget {
           )),
       _ActorsByMovie(movieId: movie.id),
       // _Cinemas(cinemas: movie.cinemas),
-
-      const SizedBox(height: 100),
     ]);
   }
 }
@@ -189,6 +187,7 @@ class _CustomAppBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
     final isFavorite = ref.watch(isFavoriteProvider(movie.id));
+    final scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
     return SliverAppBar(
       backgroundColor: Colors.black,
       expandedHeight: size.height * 0.7,
@@ -233,15 +232,18 @@ class _CustomAppBar extends ConsumerWidget {
               stops: [0.0, 0.2],
             ),
             const _CustomGradient(
+              begin: Alignment.topLeft,
+              stops: [0.0, 0.3],
+              colors: [
+                Colors.black87,
+                Colors.transparent,
+              ],
+            ),
+            _CustomGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              stops: [0.8, 1.0],
-              colors: [Colors.transparent, Colors.black87],
-            ),
-            const _CustomGradient(
-              begin: Alignment.topRight,
-              stops: [0.0, 0.3],
-              colors: [Colors.black87, Colors.transparent],
+              stops: [0.7, 1.0],
+              colors: [Colors.transparent, scaffoldBackgroundColor],
             ),
           ],
         ),
