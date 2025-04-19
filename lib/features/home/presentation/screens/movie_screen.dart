@@ -59,6 +59,7 @@ class _MovieDetails extends StatelessWidget {
       _Genres(movie: movie),
       ActorsByMovie(movieId: movie.id),
       VideosFromMovie(movieId: movie.id),
+      const SizedBox(height: 20),
       SimilarMovies(movieId: movie.id),
     ]);
   }

@@ -11,7 +11,7 @@ class HomeScreen extends StatelessWidget {
 
   final List<Widget> pages = const [
     HomeView(),
-    SizedBox(),
+    PopularView(),
     FavoritesView(),
   ];
 

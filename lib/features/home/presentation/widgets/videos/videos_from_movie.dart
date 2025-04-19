@@ -49,7 +49,7 @@ class _VideosList extends StatelessWidget {
           ),
         ),
 
-        _YouTubeVideoPlayer(youtubeId: videos.first.youtubeKey, name: videos.first.name)
+        _YouTubeVideoPlayer(youtubeId: videos.first.youtubeKey)
 
         //* Si se desean mostrar todos los videos
         // ...videos.map(
@@ -62,9 +62,8 @@ class _VideosList extends StatelessWidget {
 
 class _YouTubeVideoPlayer extends StatefulWidget {
   final String youtubeId;
-  final String name;
 
-  const _YouTubeVideoPlayer({required this.youtubeId, required this.name});
+  const _YouTubeVideoPlayer({required this.youtubeId});
 
   @override
   State<_YouTubeVideoPlayer> createState() => _YouTubeVideoPlayerState();
@@ -105,7 +104,6 @@ class _YouTubeVideoPlayerState extends State<_YouTubeVideoPlayer> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.name),
             YoutubePlayer(controller: _controller),
           ],
         ));
