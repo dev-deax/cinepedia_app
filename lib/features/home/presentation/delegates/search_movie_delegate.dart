@@ -114,42 +114,44 @@ class _MovieItem extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => onMovieSelected(context, movie),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        child: Row(
-          children: [
-            SizedBox(
-              width: size * 0.2,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.network(movie.posterPath, loadingBuilder: (context, child, loadingProgress) {
-                  if (loadingProgress != null) {
-                    return const DecoratedBox(decoration: BoxDecoration(color: Colors.black12));
-                  }
-                  return FadeIn(child: child);
-                }),
-              ),
-            ),
-            const SizedBox(width: 10),
-            SizedBox(
-              width: size * 0.6,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(movie.title, style: textStyles.titleMedium),
-                  (movie.overview.length > 100) ? Text('${movie.overview.substring(0, 100)}...') : Text(movie.overview),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
-                      const SizedBox(width: 5),
-                      Text(HumanFormats.number(movie.popularity, 1), style: textStyles.bodyMedium!.copyWith(color: Colors.yellow.shade800)),
-                    ],
+      child: FadeIn(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          child: Row(
+            children: [
+              SizedBox(
+                width: size * 0.2,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: FadeInImage(
+                    height: 130,
+                    fit: BoxFit.cover,
+                    image: NetworkImage(movie.posterPath),
+                    placeholder: const AssetImage('assets/loaders/bottle-loader.gif'),
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
+              const SizedBox(width: 10),
+              SizedBox(
+                width: size * 0.6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(movie.title, style: textStyles.titleMedium),
+                    (movie.overview.length > 100) ? Text('${movie.overview.substring(0, 100)}...') : Text(movie.overview),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
+                        const SizedBox(width: 5),
+                        Text(HumanFormats.number(movie.popularity, 1), style: textStyles.bodyMedium!.copyWith(color: Colors.yellow.shade800)),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

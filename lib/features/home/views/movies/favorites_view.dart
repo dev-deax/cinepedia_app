@@ -40,6 +40,7 @@ class _FavoritesViewState extends ConsumerState<FavoritesView> with AutomaticKee
       final textTheme = Theme.of(context).textTheme;
       return Center(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.favorite_border, size: 100, color: color.primary),
             Text('Ohhh noooo!!!', style: textTheme.titleLarge),
