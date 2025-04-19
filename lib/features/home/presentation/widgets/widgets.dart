@@ -8,3 +8,4 @@ export 'movies/similar_movies.dart';
 export 'shared/appbar.dart';
 export 'shared/custom_navigation_bar.dart';
 export 'shared/full_screen_loader.dart';
+export 'videos/videos_from_movie.dart';
