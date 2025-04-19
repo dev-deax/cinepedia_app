@@ -2,11 +2,17 @@ import 'package:cinepedia_app/features/home/presentation/presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PopularView extends ConsumerWidget {
+class PopularView extends ConsumerStatefulWidget {
   const PopularView({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PopularView> createState() => _PopularViewState();
+}
+
+class _PopularViewState extends ConsumerState<PopularView> with AutomaticKeepAliveClientMixin {
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
     final popularMovies = ref.watch(popularMoviesProvider);
 
     if (popularMovies.isEmpty) {
@@ -19,4 +25,7 @@ class PopularView extends ConsumerWidget {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

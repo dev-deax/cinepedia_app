@@ -10,7 +10,7 @@ class HomeView extends ConsumerStatefulWidget {
   ConsumerState<HomeView> createState() => _HomeViewState();
 }
 
-class _HomeViewState extends ConsumerState<HomeView> {
+class _HomeViewState extends ConsumerState<HomeView> with AutomaticKeepAliveClientMixin {
   @override
   void initState() {
     ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
@@ -22,6 +22,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final isLoading = ref.watch(initialLoadingProvider);
 
     if (isLoading) return const FullScreenLoader();
@@ -29,7 +30,6 @@ class _HomeViewState extends ConsumerState<HomeView> {
     final listMoviesSlideshow = ref.watch(moviesSlideshowProvider);
 
     final listMovies = ref.watch(nowPlayingMoviesProvider);
-    final listPopularMovies = ref.watch(popularMoviesProvider);
     final listUpcomingMovies = ref.watch(upcomingMoviesProvider);
     final listTopRatedMovies = ref.watch(topRatedMoviesProvider);
 
@@ -70,4 +70,7 @@ class _HomeViewState extends ConsumerState<HomeView> {
       }, childCount: 1)),
     ]);
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

@@ -10,7 +10,7 @@ class FavoritesView extends ConsumerStatefulWidget {
   ConsumerState<FavoritesView> createState() => _FavoritesViewState();
 }
 
-class _FavoritesViewState extends ConsumerState<FavoritesView> {
+class _FavoritesViewState extends ConsumerState<FavoritesView> with AutomaticKeepAliveClientMixin {
   bool isLoading = false;
   bool isLastPage = false;
 
@@ -32,6 +32,7 @@ class _FavoritesViewState extends ConsumerState<FavoritesView> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final favoritesMovies = ref.watch(favoritesMoviesProvider.select((state) => state.values.toList()));
 
     if (favoritesMovies.isEmpty) {
@@ -58,4 +59,7 @@ class _FavoritesViewState extends ConsumerState<FavoritesView> {
       loadNextPage: loadNextPage,
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }
